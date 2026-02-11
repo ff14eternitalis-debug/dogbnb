@@ -1,0 +1,26 @@
+# Rails secrets
+config/master.key
+config/credentials.yml.enc
+
+# Databases
+/storage/*.sqlite3
+/storage/*.sqlite3-shm
+/storage/*.sqlite3-wal
+
+# Environment files
+.env
+.env.*
+
+# Logs
+/log/*
+!/log/.keep
+
+# Tmp
+/tmp/*
+!/tmp/.keep
+
+# Node modules
+/node_modules
+
+# OS files
+.DS_Store
