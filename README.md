@@ -132,7 +132,7 @@ rails console
 ## Related projects (THP BDD)
 
 - [FreeDoc](https://github.com/ValVoy/THP---FreeDoc-Project) — Doctors, patients, appointments, specialties (N-N associations).
-- [The Gossip Project](https://github.com/...) — Gossips, tags, comments, likes, private messages (polymorphic associations).
+- [The Gossip Project](https://github.com/DevRedious/gossip-project) — Gossips, tags, comments, likes, private messages (polymorphic associations).
 
 ## Authors
 
