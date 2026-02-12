@@ -24,3 +24,5 @@ config/credentials.yml.enc
 
 # OS files
 .DS_Store
+
+.cursor

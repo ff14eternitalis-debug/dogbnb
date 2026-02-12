@@ -1,32 +1,32 @@
 # DogBnB - The Dog Walking Platform (Rails Edition)
 
-![Version](https://img.shields.io/badge/Ruby-3.4.2-red) ![Rails](https://img.shields.io/badge/Rails-8.0.2-red) ![Gems](https://img.shields.io/badge/Gems-Faker-blue)
+![Ruby](https://img.shields.io/badge/Ruby-3.4.2-red) ![Rails](https://img.shields.io/badge/Rails-8.0.2-red) ![Gems](https://img.shields.io/badge/Gems-Faker-blue)
 
 Welcome to **DogBnB**, a database-centric project created as part of **The Hacking Project (THP)** bootcamp.
 The goal of this project is to master ActiveRecord and complex database relationships (1-N and N-N) by building a functional backend for a platform where dogsitters can walk other people's dogs in exchange for cash-money.
 
 ## Prerequisites
 
-- Ruby (version 3.4.2)
-- Rails (version 8.0.2)
-- Gems: `faker` (for generating seed data)
+- **Ruby** (version 3.4.2)
+- **Rails** (version 8.0.2)
+- **Gems**: `faker` (for generating seed data)
 
 ## Database Architecture
 
 This project implements a relational schema to manage dogsitters, dogs, and their stroll interactions across various cities.
 
-The project ERD schema is provided below (entity-relationship diagram).
+The schema is described below.
 
-![DogBnB ERD](Projet%20validant%2012_02_2026%20The%20Gossip%20Project.png)
+![DogBnB ERD](DogBnB-ERD.png)
 
 ### Entities and Attributes (ERD)
 
-| Table      | Attributes                                        |
-|------------|---------------------------------------------------|
-| CITY       | city_name (string)                                |
-| DOGSITTER  | first_name, last_name (string), city_id (FK)      |
-| DOG        | name, breed (string), city_id (FK)                |
-| STROLL     | date (datetime), dogsitter_id, dog_id (FK)        |
+| Table       | Attributes                                           |
+| ----------- | ---------------------------------------------------- |
+| **CITY**    | `city_name` (string)                                 |
+| **DOGSITTER** | `first_name`, `last_name` (string), `city_id` (FK)  |
+| **DOG**     | `name`, `breed` (string), `city_id` (FK)             |
+| **STROLL**  | `date` (datetime), `dogsitter_id`, `dog_id` (FK)     |
 
 Rails automatically adds `id` (PK) and `created_at` / `updated_at` to each table.
 
@@ -49,87 +49,90 @@ Dogsitter (N) >----< (N) Dog   (via Stroll)
 
 ## Installation
 
-1. Clone the repository:
+1. **Clone the repository**:
 
-    ```bash
-    git clone <your-github-link>
-    cd dogbnb
-    ```
+   ```bash
+   git clone https://github.com/ff14eternitalis-debug/dogbnb.git
+   cd dogbnb
+   ```
 
-2. Install dependencies:
+2. **Install dependencies**:
 
-    ```bash
-    bundle install
-    ```
+   ```bash
+   bundle install
+   ```
 
-3. Setup the database:
+3. **Setup the database**:
 
-    ```bash
-    rails db:create
-    rails db:migrate
-    ```
+   ```bash
+   rails db:create
+   rails db:migrate
+   ```
 
-4. Seed the database:
+4. **Seed the database**:
 
-    ```bash
-    rails db:seed
-    ```
+   ```bash
+   rails db:seed
+   ```
 
-    This will populate your database with 5 cities, 10 dogsitters, 10 dogs, and 15 strolls using the Faker gem.
+   This will populate your database with 5 cities, 10 dogsitters, 10 dogs, and 15 strolls using the Faker gem.
 
 ## Usage & Testing
 
-Since this is a backend-only project, all verifications are performed via the **Rails Console**.
-
-To enter the console, run:
+This is a backend-only project; verifications are done via the **Rails Console**.
 
 ```bash
 rails console
 ```
 
-### Useful Commands to Test Associations
+### Useful commands to test associations
 
-- Check a Dogsitter's Dogs (N-N through):
+- Dogsitter's dogs (N-N through):
 
-    ```ruby
-    Dogsitter.first.dogs
-    ```
+  ```ruby
+  Dogsitter.first.dogs
+  ```
 
-- Check a Dog's Dogsitters (N-N through):
+- Dog's dogsitters (N-N through):
 
-    ```ruby
-    Dog.first.dogsitters
-    ```
+  ```ruby
+  Dog.first.dogsitters
+  ```
 
-- Verify City relationships (1-N):
+- City relationships (1-N):
 
-    ```ruby
-    City.first.dogsitters
-    City.first.dogs
-    ```
+  ```ruby
+  City.first.dogsitters
+  City.first.dogs
+  ```
 
-- Access attributes through N-N:
+- Attributes through N-N:
 
-    ```ruby
-    Dogsitter.first.dogs.first.name
-    Dog.first.dogsitters.first.last_name
-    ```
+  ```ruby
+  Dogsitter.first.dogs.first.name
+  Dog.first.dogsitters.first.last_name
+  ```
 
-## Key Concepts Learned
+## Key concepts
 
-### 1. Advanced ActiveRecord Associations
+### 1. Advanced ActiveRecord associations
 
-- **has_many :through**: Used to link Dogsitters and Dogs via Strolls. This allows for direct queries like `dogsitter.dogs` instead of manually searching through strolls.
-- **Join Tables**: The Stroll model acts as a join table with its own attribute (`date`), making it more than a simple join.
+- **has_many :through**: Dogsitters and Dogs linked via Strolls (e.g. `dogsitter.dogs`).
+- **Join table**: Stroll is the join table with its own attribute (`date`).
 
-### 2. Database Migrations
+### 2. Database migrations
 
-- Mastering the generation of tables with proper ordering (creating Cities before Dogsitters/Dogs).
-- Using `references` to create foreign key constraints automatically.
+- Tables created in dependency order (cities before dogsitters/dogs, then strolls).
+- Using `references` with `foreign_key: true` for foreign keys.
 
-### 3. Data Integrity & Seeding
+### 3. Data integrity & seeding
 
-- Writing a robust `seeds.rb` script that respects the order of creation (creating Cities before Dogsitters) and uses `.sample` to create realistic, randomized data links.
+- `seeds.rb` creates records in valid order and uses Faker and `.sample`. Destroy order respects foreign keys.
+
+## Related projects (THP BDD)
+
+- [FreeDoc](https://github.com/ValVoy/THP---FreeDoc-Project) — Doctors, patients, appointments, specialties (N-N associations).
+- [The Gossip Project](https://github.com/...) — Gossips, tags, comments, likes, private messages (polymorphic associations).
 
 ## Authors
 
@@ -137,4 +140,4 @@ This project is for educational use within The Hacking Project. Feel free to mod
 
 Morgan, Romain & Valentin
 
-**The Hacking Project 2026**
+_The Hacking Project 2026_
